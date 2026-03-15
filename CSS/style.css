@@ -1,0 +1,201 @@
+/* Colores principales de la web */
+:root {
+  --color-bg: #0f172a;
+  --color-box: #1e293b;
+  --color-dark: #020617;
+  --color-accent: #3b82f6;
+  --color-text: #e2e8f0;
+  --color-hover: #60a5fa;
+}
+
+/* Reset básico para quitar márgenes y paddings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Grid principal del moodboard */
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 150px 200px 150px;
+  grid-template-areas:
+    "philosophy imageTop imageTop interests"
+    "about about chip interests"
+    "projects projects project1 project2";
+
+  gap: 25px;
+  padding: 50px;
+}
+
+/* Estilo general para todas las tarjetas */
+body > * {
+  background: var(--color-box);
+  border: 2px solid var(--color-dark);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transition: 0.25s;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+body > *:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Tarjeta de filosofía */
+.philosophy {
+  grid-area: philosophy;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+}
+
+.philosophy p {
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* Imagen grande de arriba */
+.image-top {
+  grid-area: imageTop;
+  padding: 0;
+  overflow: hidden;
+}
+
+.image-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Caja de intereses */
+.interests {
+  grid-area: interests;
+  align-items: flex-start;
+}
+
+.interests ul {
+  list-style: none;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.interests ul li {
+  background: #334155;
+  padding: 8px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.interests ul li:hover {
+  background: var(--color-accent);
+  transform: translateX(5px);
+}
+
+/* Sección sobre mí */
+.about {
+  grid-area: about;
+}
+
+.about p {
+  margin-top: 10px;
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+/* Imagen secundaria */
+.image-chip {
+  grid-area: chip;
+  padding: 0;
+  overflow: hidden;
+}
+
+.image-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tarjeta de introducción a proyectos */
+.projects {
+  grid-area: projects;
+}
+
+.projects p {
+  margin-top: 8px;
+}
+
+/* Proyecto 1 */
+.project1 {
+  grid-area: project1;
+}
+
+/* Proyecto 2 */
+.project2 {
+  grid-area: project2;
+}
+
+/* Botones de enlaces */
+a {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: white;
+  background: var(--color-accent);
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+a:hover {
+  background: var(--color-hover);
+  transform: scale(1.05);
+}
+
+/* Ajuste para tablets */
+@media (max-width: 900px) {
+  body {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "philosophy imageTop"
+      "about about"
+      "chip interests"
+      "projects projects"
+      "project1 project2";
+  }
+}
+
+/* Ajuste para móvil */
+@media (max-width: 500px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "philosophy"
+      "imageTop"
+      "about"
+      "chip"
+      "interests"
+      "projects"
+      "project1"
+      "project2";
+    padding: 20px;
+  }
+
+  body > * {
+    grid-column: 1;
+  }
+}
